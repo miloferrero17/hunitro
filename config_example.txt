@@ -1,0 +1,12 @@
+# Variables de entorno para el agente Milagrosa
+# IMPORTANTE: Crea un archivo .env con estas variables y reemplaza los valores
+
+OPENAI_API_KEY=tu_clave_de_openai_aqui
+SUPABASE_URL=tu_url_de_supabase
+SUPABASE_API_KEY=tu_clave_de_supabase
+TWILIO_ACCOUNT_SID=tu_sid_de_twilio
+TWILIO_AUTH_TOKEN=tu_token_de_twilio
+TWILIO_WHATSAPP_NUMBER=tu_numero_de_whatsapp
+PINECONE_API_KEY=tu_clave_de_pinecone
+ENV=dev
+

@@ -1,0 +1,134 @@
+CREATE TABLE contacts (
+    contact_id INTEGER PRIMARY KEY,
+    event_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL
+);
+
+CREATE TABLE users (
+    user_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    role TEXT NOT NULL,
+    password TEXT NOT NULL
+);
+
+CREATE TABLE transactions (
+    id INTEGER PRIMARY KEY,
+    event_id INTEGER,
+    contact_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    phone TEXT,
+    conversation TEXT NOT NULL,
+    timestamp TIMESTAMP NOT NULL,
+    puntuacion INTEGER,
+    comentario TEXT,
+    data_created TIMESTAMP NOT NULL
+);
+
+CREATE TABLE questions (
+    question_id INTEGER PRIMARY KEY,
+    event_id INTEGER NOT NULL,
+    group_id INTEGER NOT NULL,
+    group_name TEXT NOT NULL,
+    question_name TEXT NOT NULL
+);
+
+CREATE TABLE messages (
+    message_id INTEGER PRIMARY KEY,
+    msg_key INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    phone TEXT,
+    question_id INTEGER,
+    group_id INTEGER,
+    question_name TEXT,
+    event_id INTEGER
+);
+
+CREATE TABLE events (
+    event_id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    start_timestamp TIMESTAMP,
+    end_timestamp TIMESTAMP,
+    reporte TEXT,
+    description TEXT,
+    nodo_inicio INTEGER,
+    cant_preguntas INTEGER,
+    tiempo_sesion INTEGER,
+    assistant TEXT
+);
+
+CREATE TABLE engine (
+    status_id INTEGER PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL,
+    Python_Code TEXT NOT NULL,
+    event_id INTEGER NOT NULL
+);
+CREATE TABLE contacts (
+    contact_id INTEGER PRIMARY KEY,
+    event_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL
+);
+
+CREATE TABLE users (
+    user_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    role TEXT NOT NULL,
+    password TEXT NOT NULL
+);
+
+CREATE TABLE transactions (
+    id INTEGER PRIMARY KEY,
+    event_id INTEGER,
+    contact_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    phone TEXT,
+    conversation TEXT NOT NULL,
+    timestamp TIMESTAMP NOT NULL,
+    puntuacion INTEGER,
+    comentario TEXT,
+    data_created TIMESTAMP NOT NULL
+);
+
+CREATE TABLE questions (
+    question_id INTEGER PRIMARY KEY,
+    event_id INTEGER NOT NULL,
+    group_id INTEGER NOT NULL,
+    group_name TEXT NOT NULL,
+    question_name TEXT NOT NULL
+);
+
+CREATE TABLE messages (
+    message_id INTEGER PRIMARY KEY,
+    msg_key INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    phone TEXT,
+    question_id INTEGER,
+    group_id INTEGER,
+    question_name TEXT,
+    event_id INTEGER
+);
+
+CREATE TABLE events (
+    event_id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    start_timestamp TIMESTAMP,
+    end_timestamp TIMESTAMP,
+    reporte TEXT,
+    description TEXT,
+    nodo_inicio INTEGER,
+    cant_preguntas INTEGER,
+    tiempo_sesion INTEGER,
+    assistant TEXT
+);
+
+CREATE TABLE engine (
+    status_id INTEGER PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL,
+    Python_Code TEXT NOT NULL,
+    event_id INTEGER NOT NULL
+);
