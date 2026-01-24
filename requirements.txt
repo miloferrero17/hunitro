@@ -12,6 +12,8 @@ twilio
 requests
 pydantic
 supabase
+boto3
+python-dotenv
 
 pdfplumber
 python-dateutil>=2.8.2
