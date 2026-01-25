@@ -1,13 +1,14 @@
-FROM python:3.12-slim
+FROM python:3.12
 
 # Evita cache y reduce tamaño
 ENV PIP_NO_CACHE_DIR=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# Instala dependencias del sistema
+# Instala dependencias del sistema necesarias
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc \
+    libcairo2 \
+    pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
 # Establece directorio de trabajo
@@ -17,8 +18,8 @@ WORKDIR /app
 COPY requirements.lambda.txt ./
 
 # Instala dependencias Python
-RUN python -m pip install --upgrade pip && \
-    python -m pip install -r requirements.lambda.txt
+RUN pip install --upgrade pip setuptools wheel && \
+    pip install --no-build-isolation -r requirements.lambda.txt
 
 # Copia el código de la aplicación
 COPY app/ ./app/
